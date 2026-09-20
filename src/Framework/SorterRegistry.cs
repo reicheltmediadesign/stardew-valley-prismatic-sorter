@@ -49,9 +49,8 @@ internal class SorterRegistry
             if (pair.Value is not Chest chest || !IsSorter(chest))
                 continue;
 
-            // heal chests whose marker got lost, so they keep working after an update
-            chest.modData[ModIds.SorterFlag] = "1";
-            states.Add(new SorterState(location, chest, pair.Key));
+            this.Heal(chest);
+            states.Add(new SorterState(location, chest, pair.Key, this.Config));
         }
 
         if (states.Count > 0)
@@ -74,7 +73,8 @@ internal class SorterRegistry
             }
         }
 
-        SorterState state = new(location, chest, tile);
+        this.Heal(chest);
+        SorterState state = new(location, chest, tile, this.Config);
         states.Add(state);
         return state;
     }
@@ -120,6 +120,14 @@ internal class SorterRegistry
     public void Clear()
     {
         this.ByLocation.Clear();
+    }
+
+    /// <summary>Restore the markers a chest needs, so it keeps working after an update or a stray edit.</summary>
+    private void Heal(Chest chest)
+    {
+        chest.modData[ModIds.SorterFlag] = "1";
+        if (!chest.modData.ContainsKey(ModIds.ModeKey))
+            chest.modData[ModIds.ModeKey] = this.Config.GetDefaultMode().ToKey();
     }
 
     public static bool IsSorter(Chest chest)

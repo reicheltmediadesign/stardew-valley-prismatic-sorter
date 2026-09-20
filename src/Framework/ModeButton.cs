@@ -39,7 +39,7 @@ internal class ModeButton
         this.Bounds = GetBounds(menu!);
         this.Visible = true;
 
-        SortMode mode = SortModeExtensions.ParseOrDefault(chest!.modData.TryGetValue(ModIds.ModeKey, out string? key) ? key : null, this.Config.GetDefaultMode());
+        SortMode mode = SortModeExtensions.GetMode(chest!, this.Config);
         SpriteBatch batch = e.SpriteBatch;
 
         IClickableMenu.drawTextureBox(batch, Game1.mouseCursors, new Rectangle(384, 373, 18, 18), this.Bounds.X, this.Bounds.Y, this.Bounds.Width, this.Bounds.Height, Color.White, 4f, drawShadow: false);
@@ -65,9 +65,9 @@ internal class ModeButton
         if (!this.Bounds.Contains((int)cursor.X, (int)cursor.Y))
             return;
 
-        SortMode mode = SortModeExtensions.ParseOrDefault(chest!.modData.TryGetValue(ModIds.ModeKey, out string? key) ? key : null, this.Config.GetDefaultMode());
+        SortMode mode = SortModeExtensions.GetMode(chest!, this.Config);
         SortMode next = mode == SortMode.Exact ? SortMode.Category : SortMode.Exact;
-        chest.modData[ModIds.ModeKey] = next.ToKey();
+        chest!.modData[ModIds.ModeKey] = next.ToKey();
 
         Game1.playSound("drumkit6");
         this.Registry.InvalidateIndexes();

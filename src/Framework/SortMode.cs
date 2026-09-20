@@ -1,3 +1,5 @@
+using StardewValley.Objects;
+
 namespace PrismaticSorter.Framework;
 
 /// <summary>How eagerly a sorting chest picks a target chest.</summary>
@@ -18,6 +20,12 @@ internal static class SortModeExtensions
     public static string ToKey(this SortMode mode)
     {
         return mode == SortMode.Category ? CategoryKey : ExactKey;
+    }
+
+    /// <summary>Read the mode of a chest, falling back to the configured default.</summary>
+    public static SortMode GetMode(Chest chest, ModConfig config)
+    {
+        return ParseOrDefault(chest.modData.TryGetValue(ModIds.ModeKey, out string? key) ? key : null, config.GetDefaultMode());
     }
 
     public static SortMode ParseOrDefault(string? key, SortMode fallback = SortMode.Exact)

@@ -8,11 +8,14 @@ namespace PrismaticSorter.Framework;
 /// <summary>The host-side runtime state of one placed sorting chest. Nothing here is saved.</summary>
 internal class SorterState
 {
-    public SorterState(GameLocation location, Chest chest, Vector2 tile)
+    private readonly ModConfig Config;
+
+    public SorterState(GameLocation location, Chest chest, Vector2 tile, ModConfig config)
     {
         this.Location = location;
         this.Chest = chest;
         this.Tile = tile;
+        this.Config = config;
     }
 
     public GameLocation Location { get; }
@@ -43,7 +46,5 @@ internal class SorterState
 
     public uint IndexTick { get; set; }
 
-    public SortMode Mode => SortModeExtensions.ParseOrDefault(
-        this.Chest.modData.TryGetValue(ModIds.ModeKey, out string? mode) ? mode : null
-    );
+    public SortMode Mode => SortModeExtensions.GetMode(this.Chest, this.Config);
 }
