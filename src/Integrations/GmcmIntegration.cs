@@ -41,6 +41,9 @@ internal static class GmcmIntegration
         api.AddBoolOption(manifest, () => config.OpenLidWhileWorking, value => config.OpenLidWhileWorking = value, I18n.Config_OpenLid);
         api.AddBoolOption(manifest, () => config.PlaySound, value => config.PlaySound = value, I18n.Config_Sound);
         api.AddBoolOption(manifest, () => config.ShowFlyingItemAnimation, value => config.ShowFlyingItemAnimation = value, I18n.Config_FlyingItem);
+        api.AddNumberOption(manifest, () => config.ItemFlightSeconds, value => config.ItemFlightSeconds = value, I18n.Config_FlightSeconds, I18n.Config_FlightSecondsDesc, 0.1f, 5f, 0.1f);
+        api.AddBoolOption(manifest, () => config.GlowWhileFlying, value => config.GlowWhileFlying = value, I18n.Config_Glow, I18n.Config_GlowDesc);
+        api.AddNumberOption(manifest, () => config.GlowRadius, value => config.GlowRadius = value, I18n.Config_GlowRadius, I18n.Config_GlowRadiusDesc, 0.1f, 5f, 0.1f);
         api.AddBoolOption(manifest, () => config.DebugLogging, value => config.DebugLogging = value, I18n.Config_DebugLogging);
     }
 
@@ -58,6 +61,9 @@ internal static class GmcmIntegration
         config.PlaySound = defaults.PlaySound;
         config.SoundName = defaults.SoundName;
         config.ShowFlyingItemAnimation = defaults.ShowFlyingItemAnimation;
+        config.ItemFlightSeconds = defaults.ItemFlightSeconds;
+        config.GlowWhileFlying = defaults.GlowWhileFlying;
+        config.GlowRadius = defaults.GlowRadius;
         config.RetrySeconds = defaults.RetrySeconds;
         config.TargetRefreshSeconds = defaults.TargetRefreshSeconds;
         config.DebugLogging = defaults.DebugLogging;

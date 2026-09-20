@@ -24,6 +24,7 @@ public class ModEntry : Mod
     private SorterRegistry Sorters = null!;
     private SortingEngine Engine = null!;
     private ModeButton Button = null!;
+    private Effects Effects = null!;
 
     public override void Entry(IModHelper helper)
     {
@@ -36,7 +37,8 @@ public class ModEntry : Mod
         this.Assets = new AssetManager(helper);
         this.Sorters = new SorterRegistry(Config);
         Registry = this.Sorters;
-        this.Engine = new SortingEngine(Config, this.Sorters, new Effects(Config, helper.Reflection), this.Monitor);
+        this.Effects = new Effects(Config, helper.Reflection);
+        this.Engine = new SortingEngine(Config, this.Sorters, this.Effects, this.Monitor);
         this.Button = new ModeButton(helper, Config, this.Sorters);
 
         new Commands.DebugCommands(helper, this.Monitor, Config, this.Sorters, this.Engine, this.Assets).Register();
@@ -119,14 +121,18 @@ public class ModEntry : Mod
     private void OnReturnedToTitle(object? sender, ReturnedToTitleEventArgs e)
     {
         this.Sorters.Clear();
+        this.Effects.ClearLights();
     }
 
     private void OnUpdateTicked(object? sender, UpdateTickedEventArgs e)
     {
-        if (!Context.IsWorldReady || !Context.IsMainPlayer)
+        if (!Context.IsWorldReady)
             return;
 
-        this.Engine.Tick(e.Ticks);
+        this.Effects.Tick();
+
+        if (Context.IsMainPlayer)
+            this.Engine.Tick(e.Ticks);
     }
 
     private void OnObjectListChanged(object? sender, ObjectListChangedEventArgs e)

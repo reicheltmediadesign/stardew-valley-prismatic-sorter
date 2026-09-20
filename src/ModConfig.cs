@@ -39,6 +39,15 @@ internal class ModConfig
     /// <summary>Whether a sorted item visibly flies from the sorter to its target chest.</summary>
     public bool ShowFlyingItemAnimation { get; set; } = true;
 
+    /// <summary>How long a sorted item takes to fly to its chest, in seconds.</summary>
+    public float ItemFlightSeconds { get; set; } = 1.4f;
+
+    /// <summary>Whether a flying item carries a light source, like a firefly at night.</summary>
+    public bool GlowWhileFlying { get; set; } = true;
+
+    /// <summary>How far the light of a flying item reaches, in tiles.</summary>
+    public float GlowRadius { get; set; } = 1f;
+
     /// <summary>How often to retry items which previously found no target, in seconds.</summary>
     public int RetrySeconds { get; set; } = 30;
 
@@ -54,6 +63,12 @@ internal class ModConfig
         return Math.Max(1, (int)Math.Round(60f / this.ItemsPerSecond));
     }
 
+    /// <summary>How many update ticks a sorted item takes to reach its chest.</summary>
+    public float GetFlightTicks()
+    {
+        return Math.Max(6f, this.ItemFlightSeconds * 60f);
+    }
+
     /// <summary>The mode newly placed chests start with.</summary>
     public SortMode GetDefaultMode()
     {
@@ -64,6 +79,8 @@ internal class ModConfig
     public void Clamp()
     {
         this.ItemsPerSecond = Math.Clamp(this.ItemsPerSecond, 0.25f, 10f);
+        this.ItemFlightSeconds = Math.Clamp(this.ItemFlightSeconds, 0.1f, 5f);
+        this.GlowRadius = Math.Clamp(this.GlowRadius, 0.1f, 5f);
         this.RetrySeconds = Math.Clamp(this.RetrySeconds, 1, 600);
         this.TargetRefreshSeconds = Math.Clamp(this.TargetRefreshSeconds, 1, 60);
         this.DefaultModeForNewChests = this.GetDefaultMode().ToKey();

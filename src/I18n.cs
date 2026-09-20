@@ -50,6 +50,12 @@ internal static class I18n
     public static string Config_OpenLid() => Get("config.openLid");
     public static string Config_Sound() => Get("config.sound");
     public static string Config_FlyingItem() => Get("config.flyingItem");
+    public static string Config_FlightSeconds() => Get("config.flightSeconds");
+    public static string Config_FlightSecondsDesc() => Get("config.flightSeconds.desc");
+    public static string Config_Glow() => Get("config.glow");
+    public static string Config_GlowDesc() => Get("config.glow.desc");
+    public static string Config_GlowRadius() => Get("config.glowRadius");
+    public static string Config_GlowRadiusDesc() => Get("config.glowRadius.desc");
     public static string Config_RetrySeconds() => Get("config.retrySeconds");
     public static string Config_RetrySecondsDesc() => Get("config.retrySeconds.desc");
     public static string Config_DebugLogging() => Get("config.debugLogging");
