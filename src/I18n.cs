@@ -56,6 +56,10 @@ internal static class I18n
     public static string Config_GlowDesc() => Get("config.glow.desc");
     public static string Config_GlowRadius() => Get("config.glowRadius");
     public static string Config_GlowRadiusDesc() => Get("config.glowRadius.desc");
+    public static string Config_ChestGlow() => Get("config.chestGlow");
+    public static string Config_ChestGlowDesc() => Get("config.chestGlow.desc");
+    public static string Config_ChestGlowRadius() => Get("config.chestGlowRadius");
+    public static string Config_ChestGlowRadiusDesc() => Get("config.chestGlowRadius.desc");
     public static string Config_RetrySeconds() => Get("config.retrySeconds");
     public static string Config_RetrySecondsDesc() => Get("config.retrySeconds.desc");
     public static string Config_DebugLogging() => Get("config.debugLogging");

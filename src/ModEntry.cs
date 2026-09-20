@@ -25,6 +25,7 @@ public class ModEntry : Mod
     private SortingEngine Engine = null!;
     private ModeButton Button = null!;
     private Effects Effects = null!;
+    private ChestGlow Glow = null!;
 
     public override void Entry(IModHelper helper)
     {
@@ -38,6 +39,7 @@ public class ModEntry : Mod
         this.Sorters = new SorterRegistry(Config);
         Registry = this.Sorters;
         this.Effects = new Effects(Config, helper.Reflection);
+        this.Glow = new ChestGlow(Config);
         this.Engine = new SortingEngine(Config, this.Sorters, this.Effects, this.Monitor);
         this.Button = new ModeButton(helper, Config, this.Sorters);
 
@@ -122,6 +124,7 @@ public class ModEntry : Mod
     {
         this.Sorters.Clear();
         this.Effects.ClearLights();
+        this.Glow.Clear();
     }
 
     private void OnUpdateTicked(object? sender, UpdateTickedEventArgs e)
@@ -130,6 +133,7 @@ public class ModEntry : Mod
             return;
 
         this.Effects.Tick();
+        this.Glow.Tick(e.Ticks);
 
         if (Context.IsMainPlayer)
             this.Engine.Tick(e.Ticks);

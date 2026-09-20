@@ -48,6 +48,12 @@ internal class ModConfig
     /// <summary>How far the light of a flying item reaches, in tiles.</summary>
     public float GlowRadius { get; set; } = 1f;
 
+    /// <summary>Whether a placed sorting chest gives off a faint light of its own.</summary>
+    public bool ChestGlow { get; set; } = true;
+
+    /// <summary>How far the light of a sorting chest reaches, in tiles.</summary>
+    public float ChestGlowRadius { get; set; } = 0.75f;
+
     /// <summary>How often to retry items which previously found no target, in seconds.</summary>
     public int RetrySeconds { get; set; } = 30;
 
@@ -81,6 +87,7 @@ internal class ModConfig
         this.ItemsPerSecond = Math.Clamp(this.ItemsPerSecond, 0.25f, 10f);
         this.ItemFlightSeconds = Math.Clamp(this.ItemFlightSeconds, 0.1f, 5f);
         this.GlowRadius = Math.Clamp(this.GlowRadius, 0.1f, 5f);
+        this.ChestGlowRadius = Math.Clamp(this.ChestGlowRadius, 0.1f, 5f);
         this.RetrySeconds = Math.Clamp(this.RetrySeconds, 1, 600);
         this.TargetRefreshSeconds = Math.Clamp(this.TargetRefreshSeconds, 1, 60);
         this.DefaultModeForNewChests = this.GetDefaultMode().ToKey();

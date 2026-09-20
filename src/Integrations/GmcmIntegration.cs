@@ -44,6 +44,8 @@ internal static class GmcmIntegration
         api.AddNumberOption(manifest, () => config.ItemFlightSeconds, value => config.ItemFlightSeconds = value, I18n.Config_FlightSeconds, I18n.Config_FlightSecondsDesc, 0.1f, 5f, 0.1f);
         api.AddBoolOption(manifest, () => config.GlowWhileFlying, value => config.GlowWhileFlying = value, I18n.Config_Glow, I18n.Config_GlowDesc);
         api.AddNumberOption(manifest, () => config.GlowRadius, value => config.GlowRadius = value, I18n.Config_GlowRadius, I18n.Config_GlowRadiusDesc, 0.1f, 5f, 0.1f);
+        api.AddBoolOption(manifest, () => config.ChestGlow, value => config.ChestGlow = value, I18n.Config_ChestGlow, I18n.Config_ChestGlowDesc);
+        api.AddNumberOption(manifest, () => config.ChestGlowRadius, value => config.ChestGlowRadius = value, I18n.Config_ChestGlowRadius, I18n.Config_ChestGlowRadiusDesc, 0.1f, 5f, 0.05f);
         api.AddBoolOption(manifest, () => config.DebugLogging, value => config.DebugLogging = value, I18n.Config_DebugLogging);
     }
 
@@ -64,6 +66,8 @@ internal static class GmcmIntegration
         config.ItemFlightSeconds = defaults.ItemFlightSeconds;
         config.GlowWhileFlying = defaults.GlowWhileFlying;
         config.GlowRadius = defaults.GlowRadius;
+        config.ChestGlow = defaults.ChestGlow;
+        config.ChestGlowRadius = defaults.ChestGlowRadius;
         config.RetrySeconds = defaults.RetrySeconds;
         config.TargetRefreshSeconds = defaults.TargetRefreshSeconds;
         config.DebugLogging = defaults.DebugLogging;
