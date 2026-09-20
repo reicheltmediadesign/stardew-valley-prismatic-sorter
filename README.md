@@ -1,0 +1,65 @@
+# Prismatic Sorter
+
+A Stardew Valley mod (SMAPI) that adds a craftable chest with a rainbow star on it.
+Put items in, and the chest slowly sorts them into the other chests in the same room --
+about 1.5 items per second, pulsing like a working machine while it does.
+
+## Features
+
+- **Placed in farm buildings only** -- farmhouse, cellar, greenhouse, sheds, barns, coops, cabins.
+- **Two matching modes, switchable per chest** via a button in the chest menu:
+  - *Exact items only* (default): an item only moves into a chest that already holds that exact item.
+  - *Items and categories*: it may also go into a chest holding other items of the same category.
+- **Anything that fits nowhere stays put**, so nothing gets lost.
+- **Visible work**: the chest pulses, its lid stays open, and each item flies over to its chest.
+- Configurable through [Generic Mod Config Menu](https://www.nexusmods.com/stardewvalley/mods/5098) (optional).
+
+## Recipe
+
+50 wood + 5 iridium bars + 1 prismatic shard. The recipe is known from the start; the materials are the gate.
+
+## Requirements
+
+- Stardew Valley 1.6.15
+- SMAPI 4.0.0 or later
+
+In multiplayer only the host sorts. Every player should install the mod, otherwise the chest
+shows up as an error item for them.
+
+## Building from source
+
+```
+dotnet build src/PrismaticSorter.csproj -c Debug
+```
+
+[ModBuildConfig](https://github.com/Pathoschild/SMAPI/blob/develop/docs/technical/mod-package.md)
+deploys the build into the game Mods folder and writes a release zip. If the game is not found
+automatically -- for instance because another Stardew install without SMAPI comes first --
+create `src/PrismaticSorter.csproj.user`:
+
+```xml
+<Project>
+  <PropertyGroup>
+    <GamePath>C:\Program Files (x86)\Steam\steamapps\common\Stardew Valley</GamePath>
+  </PropertyGroup>
+</Project>
+```
+
+## Console commands
+
+| Command | Purpose |
+|---|---|
+| `ps_give [count]` | Put a Prismatic Sorter in your inventory. |
+| `ps_info` | Show the current location, whether placement is allowed, and the tracked chests. |
+| `ps_step` | Move one item in every sorting chest in this room, ignoring the timer. |
+| `ps_dump_texture [scale]` | Save the generated spritesheet as a PNG for inspection. |
+| `ps_convert_all` | Turn every sorting chest back into a plain wooden chest, e.g. before uninstalling. |
+
+## Notes
+
+The chest spritesheet is not shipped as an image. It is built at runtime from the vanilla chest
+sprite plus a rainbow star, so the chest keeps matching whichever texture pack is installed.
+
+## License
+
+MIT, see [LICENSE](LICENSE).
