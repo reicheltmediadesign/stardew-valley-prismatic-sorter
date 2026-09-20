@@ -1,0 +1,10 @@
+{
+  "Name": "Prismatic Sorter",
+  "Author": "Philipp Reichelt",
+  "Version": "1.0.0",
+  "Description": "A wooden chest with a rainbow star that slowly sorts its contents into the other chests in the same room.",
+  "UniqueID": "PhilippReichelt.PrismaticSorter",
+  "EntryDll": "PrismaticSorter.dll",
+  "MinimumApiVersion": "4.0.0",
+  "UpdateKeys": []
+}

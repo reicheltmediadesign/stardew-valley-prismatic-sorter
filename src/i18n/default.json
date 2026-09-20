@@ -1,0 +1,35 @@
+{
+  "item.name": "Prismatic Sorter",
+  "item.description": "A chest that slowly sorts its contents into the other chests in the same room. Can only be placed inside farm buildings.",
+
+  "mode.exact": "Exact items only",
+  "mode.category": "Items and categories",
+  "mode.exact.hint": "Only moves an item into a chest that already holds that exact item.",
+  "mode.category.hint": "Also moves an item into a chest holding other items of the same category.",
+  "mode.toggle": "Click to switch",
+
+  "config.speed": "Speed",
+  "config.speed.desc": "Items moved per second.",
+  "config.rules": "Sorting rules",
+  "config.targets": "Target chests",
+  "config.looks": "Looks and sound",
+  "config.defaultMode": "Mode for new chests",
+  "config.defaultMode.desc": "Which mode a newly placed sorter starts with. Each chest can be switched in its own menu.",
+  "config.includeFridge": "Include the fridge",
+  "config.includeFridge.desc": "Let the farmhouse fridge receive items.",
+  "config.includeJunimo": "Include Junimo chests",
+  "config.includeJunimo.desc": "Junimo chests share one inventory across the whole farm.",
+  "config.includeMiniBin": "Include mini-shipping bins",
+  "config.includeMiniBin.desc": "Anything put in there is sold overnight.",
+  "config.anyIndoor": "Allow in any indoor location",
+  "config.anyIndoor.desc": "Otherwise the chest can only be placed inside farm buildings, the farmhouse, the cellar and the greenhouse.",
+  "config.pulse": "Pulse while working",
+  "config.openLid": "Keep the lid open while working",
+  "config.sound": "Play a sound per item",
+  "config.flyingItem": "Show the item flying to its chest",
+  "config.retrySeconds": "Retry interval (seconds)",
+  "config.retrySeconds.desc": "How often items that found no target are tried again.",
+  "config.debugLogging": "Log every sorting decision",
+
+  "warn.peerMissingMod": "{{player}} does not have Prismatic Sorter installed; the chest shows up as an error item for them."
+}

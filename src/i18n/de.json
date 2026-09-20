@@ -1,0 +1,35 @@
+{
+  "item.name": "Prisma-Sortierkiste",
+  "item.description": "Eine Kiste, die ihren Inhalt langsam in die anderen Kisten im selben Raum einsortiert. Kann nur in Farmgebäuden aufgestellt werden.",
+
+  "mode.exact": "Nur exakt gleiche Items",
+  "mode.category": "Items und Kategorien",
+  "mode.exact.hint": "Legt ein Item nur in eine Kiste, in der genau dieses Item schon liegt.",
+  "mode.category.hint": "Legt ein Item auch in eine Kiste mit anderen Items derselben Kategorie.",
+  "mode.toggle": "Klicken zum Umschalten",
+
+  "config.speed": "Tempo",
+  "config.speed.desc": "Items pro Sekunde.",
+  "config.rules": "Sortierregeln",
+  "config.targets": "Zielkisten",
+  "config.looks": "Optik und Ton",
+  "config.defaultMode": "Modus für neue Kisten",
+  "config.defaultMode.desc": "Womit eine frisch platzierte Sortierkiste startet. Jede Kiste lässt sich in ihrem Menü umschalten.",
+  "config.includeFridge": "Kühlschrank einbeziehen",
+  "config.includeFridge.desc": "Der Kühlschrank im Farmhaus darf Items bekommen.",
+  "config.includeJunimo": "Junimo-Kisten einbeziehen",
+  "config.includeJunimo.desc": "Junimo-Kisten teilen sich ein Inventar über die ganze Farm.",
+  "config.includeMiniBin": "Mini-Versandbehälter einbeziehen",
+  "config.includeMiniBin.desc": "Was dort hineinkommt, wird über Nacht verkauft.",
+  "config.anyIndoor": "In allen Innenräumen erlaubt",
+  "config.anyIndoor.desc": "Sonst nur in Farmgebäuden, Farmhaus, Keller und Gewächshaus.",
+  "config.pulse": "Pulsieren während der Arbeit",
+  "config.openLid": "Deckel während der Arbeit offen halten",
+  "config.sound": "Ton pro Item",
+  "config.flyingItem": "Item zur Zielkiste fliegen lassen",
+  "config.retrySeconds": "Wiederholung (Sekunden)",
+  "config.retrySeconds.desc": "Wie oft Items ohne passende Kiste erneut probiert werden.",
+  "config.debugLogging": "Jede Sortierentscheidung protokollieren",
+
+  "warn.peerMissingMod": "{{player}} hat Prismatic Sorter nicht installiert; die Kiste erscheint dort als Fehler-Item."
+}

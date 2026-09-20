@@ -1,0 +1,73 @@
+using System;
+using PrismaticSorter.Framework;
+
+namespace PrismaticSorter;
+
+/// <summary>The mod settings, stored in config.json.</summary>
+internal class ModConfig
+{
+    /// <summary>The matching mode newly placed sorting chests start with.</summary>
+    public string DefaultModeForNewChests { get; set; } = SortModeExtensions.ExactKey;
+
+    /// <summary>How many items a sorting chest moves per second.</summary>
+    public float ItemsPerSecond { get; set; } = 1.5f;
+
+    /// <summary>Whether the farmhouse fridge counts as a target chest.</summary>
+    public bool IncludeFridge { get; set; } = true;
+
+    /// <summary>Whether Junimo chests count as target chests (their inventory is shared globally).</summary>
+    public bool IncludeJunimoChests { get; set; }
+
+    /// <summary>Whether mini-shipping bins count as target chests (their contents get sold overnight).</summary>
+    public bool IncludeMiniShippingBins { get; set; }
+
+    /// <summary>Whether the chest may be placed in any indoor location instead of farm buildings only.</summary>
+    public bool AllowInAnyIndoorLocation { get; set; }
+
+    /// <summary>Whether the chest pulses like a working machine while it sorts.</summary>
+    public bool PulseWhileWorking { get; set; } = true;
+
+    /// <summary>Whether the lid stays open while the chest sorts.</summary>
+    public bool OpenLidWhileWorking { get; set; } = true;
+
+    /// <summary>Whether to play a sound for each sorted item.</summary>
+    public bool PlaySound { get; set; } = true;
+
+    /// <summary>The sound cue played for each sorted item.</summary>
+    public string SoundName { get; set; } = "dwop";
+
+    /// <summary>Whether a sorted item visibly flies from the sorter to its target chest.</summary>
+    public bool ShowFlyingItemAnimation { get; set; } = true;
+
+    /// <summary>How often to retry items which previously found no target, in seconds.</summary>
+    public int RetrySeconds { get; set; } = 30;
+
+    /// <summary>How long a cached list of target chests stays valid, in seconds.</summary>
+    public int TargetRefreshSeconds { get; set; } = 2;
+
+    /// <summary>Whether to log each sorting decision.</summary>
+    public bool DebugLogging { get; set; }
+
+    /// <summary>The tick interval between two moved items.</summary>
+    public int GetTicksPerItem()
+    {
+        return Math.Max(1, (int)Math.Round(60f / this.ItemsPerSecond));
+    }
+
+    /// <summary>The mode newly placed chests start with.</summary>
+    public SortMode GetDefaultMode()
+    {
+        return SortModeExtensions.ParseOrDefault(this.DefaultModeForNewChests);
+    }
+
+    /// <summary>Pull all values back into their valid range.</summary>
+    public void Clamp()
+    {
+        this.ItemsPerSecond = Math.Clamp(this.ItemsPerSecond, 0.25f, 10f);
+        this.RetrySeconds = Math.Clamp(this.RetrySeconds, 1, 600);
+        this.TargetRefreshSeconds = Math.Clamp(this.TargetRefreshSeconds, 1, 60);
+        this.DefaultModeForNewChests = this.GetDefaultMode().ToKey();
+        if (string.IsNullOrWhiteSpace(this.SoundName))
+            this.SoundName = "dwop";
+    }
+}
