@@ -14,7 +14,7 @@ namespace PrismaticSorter.Framework;
 internal class ModeButton
 {
     private const int ButtonSize = 64;
-    private const int StarScale = 5;
+    private const int IconScale = 3;
 
     private readonly IModHelper Helper;
     private readonly ModConfig Config;
@@ -43,7 +43,7 @@ internal class ModeButton
         SpriteBatch batch = e.SpriteBatch;
 
         IClickableMenu.drawTextureBox(batch, Game1.mouseCursors, new Rectangle(384, 373, 18, 18), this.Bounds.X, this.Bounds.Y, this.Bounds.Width, this.Bounds.Height, Color.White, 4f, drawShadow: false);
-        this.DrawStar(batch, mode);
+        this.DrawIcon(batch, mode);
 
         Vector2 cursor = this.Helper.Input.GetCursorPosition().GetScaledScreenPixels();
         if (this.Bounds.Contains((int)cursor.X, (int)cursor.Y))
@@ -74,25 +74,24 @@ internal class ModeButton
         this.Helper.Input.Suppress(e.Button);
     }
 
-    private void DrawStar(SpriteBatch batch, SortMode mode)
+    private void DrawIcon(SpriteBatch batch, SortMode mode)
     {
-        Rectangle source = ChestTexture.StarRect;
-        if (source.Width == 0)
-            return;
-
         ParsedItemData data = ItemRegistry.GetDataOrErrorItem(ModIds.QualifiedItemId);
         Texture2D texture = data.GetTexture();
+        Rectangle frame = data.GetSourceRect();
 
-        int width = source.Width * StarScale;
-        int height = source.Height * StarScale;
+        // the lower half of the sprite is the chest body, which is square and fits the button
+        Rectangle source = new(frame.X, frame.Y + (ChestTexture.FrameHeight / 2), ChestTexture.FrameWidth, ChestTexture.FrameHeight / 2);
+
+        int size = source.Width * IconScale;
         Vector2 position = new(
-            this.Bounds.X + ((this.Bounds.Width - width) / 2f),
-            this.Bounds.Y + ((this.Bounds.Height - height) / 2f)
+            this.Bounds.X + ((this.Bounds.Width - size) / 2f),
+            this.Bounds.Y + ((this.Bounds.Height - size) / 2f)
         );
 
-        // dimmed while the chest only accepts exact matches, glowing once it also sorts by category
-        Color tint = mode == SortMode.Category ? Utility.GetPrismaticColor() : new Color(120, 120, 120);
-        batch.Draw(texture, position, source, tint, 0f, Vector2.Zero, StarScale, SpriteEffects.None, 1f);
+        // dimmed while the chest only accepts exact matches, full colour once it also sorts by category
+        Color tint = mode == SortMode.Category ? Color.White : new Color(130, 130, 130);
+        batch.Draw(texture, position, source, tint, 0f, Vector2.Zero, IconScale, SpriteEffects.None, 1f);
     }
 
     private static Rectangle GetBounds(ItemGrabMenu menu)

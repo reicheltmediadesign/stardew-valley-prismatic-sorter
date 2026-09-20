@@ -1,59 +1,53 @@
 using System;
+using System.Collections.Generic;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using StardewModdingAPI;
 using StardewValley;
+using StardewValley.ItemTypeDefinitions;
 
 namespace PrismaticSorter.Framework;
 
 /// <summary>Builds the sorting chest spritesheet at runtime from the vanilla chest sprite.</summary>
 /// <remarks>
 /// Deriving the sheet instead of shipping a PNG keeps the chest in sync with whatever texture pack the
-/// player uses. The sheet is 7 frames wide: frame 0 is the chest body with the rainbow star baked in,
-/// frames 1-5 are the vanilla lid animation, frame 6 is a white star silhouette which
-/// <see cref="Patches.ChestDrawPatch"/> draws on top with a prismatic tint.
+/// player uses. It is the vanilla chest with its wood recoloured along the gradient of a prismatic shard:
+/// every pixel keeps its original brightness, so the shading and the outlines survive, but its hue comes
+/// from the shard palette.
 /// </remarks>
 internal static class ChestTexture
 {
     public const int FrameWidth = 16;
     public const int FrameHeight = 32;
-    public const int FrameCount = 7;
+
+    /// <summary>One body frame plus five lid frames, which is what a player chest expects.</summary>
+    public const int FrameCount = 6;
+
     public const int SheetWidth = FrameWidth * FrameCount;
 
     /// <summary>The vanilla chest, whose sprite index is followed by its five lid frames.</summary>
     private const int VanillaChestSpriteIndex = 130;
 
-    /// <summary>The frame holding the white star silhouette.</summary>
-    private const int StarOverlayFrame = ModIds.StarOverlayFrame;
+    /// <summary>The prismatic shard, whose sprite provides the colour ramp.</summary>
+    private const string PrismaticShardId = "(O)74";
 
-    /// <summary>Distance from the bottom of the chest to the bottom of the star, in sprite pixels.</summary>
-    private const int StarBottomMargin = 4;
+    /// <summary>How many steps the colour ramp is sampled into.</summary>
+    private const int RampSteps = 32;
 
-    private static readonly string[] StarShape =
+    /// <summary>Colours dimmer or greyer than this are outlines or highlights, not part of the gradient.</summary>
+    private const float MinRampBrightness = 0.2f;
+    private const float MinRampSaturation = 0.2f;
+
+    /// <summary>Used only if the shard sprite yields no usable colours.</summary>
+    private static readonly Color[] FallbackRamp =
     {
-        "...X...",
-        "..XXX..",
-        "XXXXXXX",
-        ".XXXXX.",
-        "..XXX..",
-        ".XX.XX.",
-        "XX...XX"
+        new(255, 110, 190),
+        new(170, 110, 240),
+        new(96, 150, 250),
+        new(90, 220, 220),
+        new(130, 240, 150),
+        new(255, 230, 120)
     };
-
-    /// <summary>One rainbow hue per star row, top to bottom.</summary>
-    private static readonly Color[] StarRowColors =
-    {
-        new(255, 64, 64),
-        new(255, 148, 48),
-        new(255, 226, 64),
-        new(96, 214, 84),
-        new(64, 196, 226),
-        new(86, 116, 232),
-        new(176, 96, 226)
-    };
-
-    /// <summary>Where the star sits inside the overlay frame, in spritesheet pixels.</summary>
-    public static Rectangle StarRect { get; private set; }
 
     public static Texture2D Build(IGameContentHelper content)
     {
@@ -62,13 +56,10 @@ internal static class ChestTexture
         source.GetData(sourcePixels);
 
         Color[] pixels = new Color[SheetWidth * FrameHeight];
-        for (int frame = 0; frame < 6; frame++)
+        for (int frame = 0; frame < FrameCount; frame++)
             CopyFrame(sourcePixels, source.Width, source.Height, VanillaChestSpriteIndex + frame, pixels, frame);
 
-        Point star = GetStarOrigin(pixels);
-        PaintStar(pixels, targetFrame: 0, star, colored: true);
-        PaintStar(pixels, targetFrame: StarOverlayFrame, star, colored: false);
-        StarRect = new Rectangle((StarOverlayFrame * FrameWidth) + star.X, star.Y, StarShape[0].Length, StarShape.Length);
+        Recolor(pixels, BuildRamp());
 
         Texture2D texture = new(Game1.graphics.GraphicsDevice, SheetWidth, FrameHeight);
         texture.SetData(pixels);
@@ -91,46 +82,136 @@ internal static class ChestTexture
         }
     }
 
-    /// <summary>Find where the star goes: horizontally centred on the chest body, sitting on its lower front.</summary>
-    private static Point GetStarOrigin(Color[] pixels)
+    /// <summary>Replace the hue of every pixel while keeping its brightness, so the chest keeps its shading.</summary>
+    private static void Recolor(Color[] pixels, Color[] ramp)
     {
-        int minX = FrameWidth, maxX = -1, maxY = -1;
+        float brightest = 0f;
+        foreach (Color pixel in pixels)
+        {
+            if (pixel.A > 0)
+                brightest = Math.Max(brightest, GetBrightness(pixel));
+        }
+
+        if (brightest <= 0f)
+            return;
+
+        // the gradient runs diagonally across a single frame, so all six frames line up
+        float span = (FrameWidth - 1) + (FrameHeight - 1);
+
         for (int y = 0; y < FrameHeight; y++)
         {
-            for (int x = 0; x < FrameWidth; x++)
+            for (int x = 0; x < SheetWidth; x++)
             {
-                if (pixels[(y * SheetWidth) + x].A == 0)
+                int i = (y * SheetWidth) + x;
+                Color pixel = pixels[i];
+                if (pixel.A == 0)
                     continue;
-                if (x < minX) minX = x;
-                if (x > maxX) maxX = x;
-                if (y > maxY) maxY = y;
+
+                int localX = x % FrameWidth;
+                float position = (localX + (FrameHeight - 1 - y)) / span;
+                Color hue = Sample(ramp, position);
+                float value = GetBrightness(pixel) / brightest;
+
+                pixels[i] = new Color(
+                    (byte)Math.Clamp(hue.R * value, 0f, 255f),
+                    (byte)Math.Clamp(hue.G * value, 0f, 255f),
+                    (byte)Math.Clamp(hue.B * value, 0f, 255f),
+                    pixel.A
+                );
             }
         }
-
-        if (maxX < 0)
-            return new Point(5, 21);
-
-        int width = StarShape[0].Length;
-        int height = StarShape.Length;
-        int x0 = minX + ((maxX - minX + 1 - width) / 2);
-        int y0 = maxY - StarBottomMargin - height + 1;
-        return new Point(Math.Clamp(x0, 0, FrameWidth - width), Math.Clamp(y0, 0, FrameHeight - height));
     }
 
-    private static void PaintStar(Color[] pixels, int targetFrame, Point origin, bool colored)
+    /// <summary>Read the colours out of the prismatic shard sprite and order them into a gradient.</summary>
+    private static Color[] BuildRamp()
     {
-        for (int row = 0; row < StarShape.Length; row++)
+        List<Color> colors = new();
+        try
         {
-            string line = StarShape[row];
-            for (int column = 0; column < line.Length; column++)
-            {
-                if (line[column] != 'X')
-                    continue;
+            ParsedItemData shard = ItemRegistry.GetDataOrErrorItem(PrismaticShardId);
+            Texture2D texture = shard.GetTexture();
+            Rectangle area = shard.GetSourceRect();
 
-                int x = (targetFrame * FrameWidth) + origin.X + column;
-                int y = origin.Y + row;
-                pixels[(y * SheetWidth) + x] = colored ? StarRowColors[row] : Color.White;
+            Color[] all = new Color[texture.Width * texture.Height];
+            texture.GetData(all);
+
+            HashSet<uint> seen = new();
+            for (int y = area.Top; y < area.Bottom; y++)
+            {
+                for (int x = area.Left; x < area.Right; x++)
+                {
+                    Color pixel = all[(y * texture.Width) + x];
+                    if (pixel.A == 0 || GetBrightness(pixel) < MinRampBrightness || GetSaturation(pixel) < MinRampSaturation)
+                        continue;
+                    if (seen.Add(pixel.PackedValue))
+                        colors.Add(pixel);
+                }
             }
         }
+        catch (Exception ex)
+        {
+            ModEntry.Mon.Log($"Could not read the prismatic shard sprite, using the built-in colours: {ex.Message}", LogLevel.Warn);
+        }
+
+        if (colors.Count < 2)
+            colors = new List<Color>(FallbackRamp);
+
+        colors.Sort((left, right) => GetHue(left).CompareTo(GetHue(right)));
+
+        // sample the palette into even steps, so the gradient stays smooth on a 16 pixel wide sprite
+        Color[] ramp = new Color[RampSteps];
+        for (int i = 0; i < RampSteps; i++)
+        {
+            float position = i / (float)(RampSteps - 1) * (colors.Count - 1);
+            int low = (int)position;
+            int high = Math.Min(low + 1, colors.Count - 1);
+            ramp[i] = Color.Lerp(colors[low], colors[high], position - low);
+        }
+
+        return ramp;
+    }
+
+    private static Color Sample(Color[] ramp, float position)
+    {
+        float scaled = Math.Clamp(position, 0f, 1f) * (ramp.Length - 1);
+        int low = (int)scaled;
+        int high = Math.Min(low + 1, ramp.Length - 1);
+        return Color.Lerp(ramp[low], ramp[high], scaled - low);
+    }
+
+    private static float GetBrightness(Color color)
+    {
+        return ((0.299f * color.R) + (0.587f * color.G) + (0.114f * color.B)) / 255f;
+    }
+
+    private static float GetSaturation(Color color)
+    {
+        int max = Math.Max(color.R, Math.Max(color.G, color.B));
+        int min = Math.Min(color.R, Math.Min(color.G, color.B));
+        return max == 0 ? 0f : (max - min) / (float)max;
+    }
+
+    private static float GetHue(Color color)
+    {
+        float r = color.R / 255f;
+        float g = color.G / 255f;
+        float b = color.B / 255f;
+        float max = Math.Max(r, Math.Max(g, b));
+        float min = Math.Min(r, Math.Min(g, b));
+        float delta = max - min;
+
+        if (delta <= 0f)
+            return 0f;
+
+        float hue;
+        if (max == r)
+            hue = (g - b) / delta % 6f;
+        else if (max == g)
+            hue = ((b - r) / delta) + 2f;
+        else
+            hue = ((r - g) / delta) + 4f;
+
+        hue *= 60f;
+        return hue < 0f ? hue + 360f : hue;
     }
 }

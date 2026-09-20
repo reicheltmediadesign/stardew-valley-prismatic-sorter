@@ -25,7 +25,4 @@ internal static class ModIds
 
     /// <summary>Per-chest matching mode, see <see cref="SortMode"/>.</summary>
     public const string ModeKey = UniqueId + "/Mode";
-
-    /// <summary>Spritesheet frame holding the white star silhouette drawn with a prismatic tint.</summary>
-    public const int StarOverlayFrame = 6;
 }

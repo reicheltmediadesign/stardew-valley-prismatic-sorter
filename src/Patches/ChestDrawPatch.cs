@@ -10,12 +10,12 @@ using StardewValley.Objects;
 
 namespace PrismaticSorter.Patches;
 
-/// <summary>Draws the sorting chest with the prismatic star and the machine pulse.</summary>
+/// <summary>Draws the sorting chest with the pulse of a working machine.</summary>
 /// <remarks>
 /// Chest.draw overrides Object.draw completely and never calls getScale(), so the pulse has to be
 /// reproduced here. We always take over drawing rather than only while working: it keeps one code path,
-/// lets the star glow all the time, and sidesteps the vanilla branch for coloured chests, which expects
-/// a different spritesheet layout than ours.
+/// and sidesteps the vanilla branch for coloured chests, which expects a different spritesheet layout
+/// than ours.
 /// </remarks>
 internal static class ChestDrawPatch
 {
@@ -54,14 +54,13 @@ internal static class ChestDrawPatch
 
             spriteBatch.Draw(texture, destination, data.GetSourceRect(), tint, 0f, Vector2.Zero, SpriteEffects.None, layer);
             spriteBatch.Draw(texture, destination, data.GetSourceRect(0, ChestLid.Get(__instance)), tint, 0f, Vector2.Zero, SpriteEffects.None, layer + 1E-05f);
-            spriteBatch.Draw(texture, destination, data.GetSourceRect(0, ModIds.StarOverlayFrame), Utility.GetPrismaticColor() * alpha, 0f, Vector2.Zero, SpriteEffects.None, layer + 2E-05f);
 
             return false;
         }
         catch (Exception ex)
         {
             // a throwing draw prefix would crash every frame, so fall back to vanilla
-            ModEntry.Mon.LogOnce($"Failed drawing the sorting chest, falling back to the vanilla look: {ex}", LogLevel.Error);
+            ModEntry.Mon.LogOnce($"Failed drawing the sorting chest, falling back to the vanilla draw: {ex}", LogLevel.Error);
             return true;
         }
     }

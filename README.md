@@ -1,6 +1,6 @@
 # Prismatic Sorter
 
-A Stardew Valley mod (SMAPI) that adds a craftable chest with a rainbow star on it.
+A Stardew Valley mod (SMAPI) that adds a craftable chest coloured like a prismatic shard.
 Put items in, and the chest slowly sorts them into the other chests in the same room --
 about 1.5 items per second, pulsing like a working machine while it does.
 
@@ -58,7 +58,9 @@ create `src/PrismaticSorter.csproj.user`:
 ## Notes
 
 The chest spritesheet is not shipped as an image. It is built at runtime from the vanilla chest
-sprite plus a rainbow star, so the chest keeps matching whichever texture pack is installed.
+sprite: every pixel keeps its original brightness, so the shading and the outlines survive, while its
+hue is taken from the colour gradient of the prismatic shard sprite. That way the chest keeps matching
+whichever texture pack is installed.
 
 ## License
 
