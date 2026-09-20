@@ -1,0 +1,40 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - "*"
+
+permissions:
+  contents: write
+
+# The mod cannot be built here: ModBuildConfig needs the Stardew Valley assemblies, which are not
+# redistributable. The workflow only guards the version and opens the draft; the release zip from the
+# local `dotnet build -c Release` is attached to that draft by hand.
+jobs:
+  draft:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Check tag matches the mod version
+        run: |
+          manifest=$(jq -r .Version src/manifest.json)
+          project=$(sed -n 's:.*<Version>\(.*\)</Version>.*:\1:p' src/PrismaticSorter.csproj)
+          if [ "$manifest" != "${GITHUB_REF_NAME}" ]; then
+            echo "Tag ${GITHUB_REF_NAME} does not match manifest.json version ${manifest}"
+            exit 1
+          fi
+          if [ "$project" != "${GITHUB_REF_NAME}" ]; then
+            echo "Tag ${GITHUB_REF_NAME} does not match PrismaticSorter.csproj version ${project}"
+            exit 1
+          fi
+
+      - name: Create draft release
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh release create "${GITHUB_REF_NAME}" \
+            --title="${GITHUB_REF_NAME}" \
+            --draft \
+            --generate-notes

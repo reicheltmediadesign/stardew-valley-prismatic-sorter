@@ -45,6 +45,21 @@ create `src/PrismaticSorter.csproj.user`:
 </Project>
 ```
 
+## Releases
+
+Bump the version in `src/manifest.json` and `src/PrismaticSorter.csproj`, build the
+release zip locally, then push a tag without a `v` prefix:
+
+```
+dotnet build src/PrismaticSorter.csproj -c Release
+git tag 1.0.0
+git push --follow-tags
+```
+
+The workflow checks that the tag matches both version fields and opens a draft release. The mod itself
+cannot be built on CI -- ModBuildConfig needs the game assemblies -- so attach
+`src/bin/Release/net6.0/PrismaticSorter <version>.zip` to that draft before publishing it.
+
 ## Console commands
 
 | Command | Purpose |
