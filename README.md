@@ -1,5 +1,7 @@
 # Prismatic Sorter
 
+![A prismatic chest sorting items into every direction](assets/banner.png)
+
 A Stardew Valley mod (SMAPI) that adds a craftable chest coloured like a prismatic shard.
 Put items in, and the chest slowly sorts them into the other chests in the same room --
 about 1.5 items per second, pulsing like a working machine while it does.
