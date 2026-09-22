@@ -13,10 +13,12 @@ internal class AssetManager
     private const string RecipeIngredients = "388 50 337 5 74 1";
 
     private readonly IModHelper Helper;
+    private readonly ModConfig Config;
 
-    public AssetManager(IModHelper helper)
+    public AssetManager(IModHelper helper, ModConfig config)
     {
         this.Helper = helper;
+        this.Config = config;
     }
 
     public void OnAssetRequested(object? sender, AssetRequestedEventArgs e)
@@ -39,7 +41,7 @@ internal class AssetManager
                     Description = I18n.Item_Description(),
                     Price = 0,
                     Fragility = 0,
-                    CanBePlacedOutdoors = false,
+                    CanBePlacedOutdoors = this.Config.AllowOnFarm,
                     CanBePlacedIndoors = true,
                     IsLamp = false,
                     Texture = ModIds.TextureAsset,

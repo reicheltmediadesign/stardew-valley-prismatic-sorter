@@ -35,6 +35,10 @@ internal static class GmcmIntegration
         api.AddBoolOption(manifest, () => config.IncludeJunimoChests, value => config.IncludeJunimoChests = value, I18n.Config_IncludeJunimo, I18n.Config_IncludeJunimoDesc);
         api.AddBoolOption(manifest, () => config.IncludeMiniShippingBins, value => config.IncludeMiniShippingBins = value, I18n.Config_IncludeMiniBin, I18n.Config_IncludeMiniBinDesc);
         api.AddBoolOption(manifest, () => config.AllowInAnyIndoorLocation, value => config.AllowInAnyIndoorLocation = value, I18n.Config_AnyIndoor, I18n.Config_AnyIndoorDesc);
+        api.AddBoolOption(manifest, () => config.AllowOnFarm, value => config.AllowOnFarm = value, I18n.Config_AllowOnFarm, I18n.Config_AllowOnFarmDesc);
+        api.AddNumberOption(manifest, () => config.MaxTargetDistance, value => config.MaxTargetDistance = value, I18n.Config_MaxDistance, I18n.Config_MaxDistanceDesc, 0, 200, 5);
+        api.AddNumberOption(manifest, () => config.IgnoreChestsWithColor, value => config.IgnoreChestsWithColor = value, I18n.Config_IgnoreColor, I18n.Config_IgnoreColorDesc, 0, ChestExclusions.ColorCount - 1, 1);
+        api.AddTextOption(manifest, () => config.IgnoreChestsNamed, value => config.IgnoreChestsNamed = value, I18n.Config_IgnoreNamed, I18n.Config_IgnoreNamedDesc);
 
         api.AddSectionTitle(manifest, I18n.Config_Looks);
         api.AddBoolOption(manifest, () => config.PulseWhileWorking, value => config.PulseWhileWorking = value, I18n.Config_Pulse);
@@ -58,6 +62,10 @@ internal static class GmcmIntegration
         config.IncludeJunimoChests = defaults.IncludeJunimoChests;
         config.IncludeMiniShippingBins = defaults.IncludeMiniShippingBins;
         config.AllowInAnyIndoorLocation = defaults.AllowInAnyIndoorLocation;
+        config.AllowOnFarm = defaults.AllowOnFarm;
+        config.MaxTargetDistance = defaults.MaxTargetDistance;
+        config.IgnoreChestsWithColor = defaults.IgnoreChestsWithColor;
+        config.IgnoreChestsNamed = defaults.IgnoreChestsNamed;
         config.PulseWhileWorking = defaults.PulseWhileWorking;
         config.OpenLidWhileWorking = defaults.OpenLidWhileWorking;
         config.PlaySound = defaults.PlaySound;

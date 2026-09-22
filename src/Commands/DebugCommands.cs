@@ -34,7 +34,7 @@ internal class DebugCommands
     {
         this.Helper.ConsoleCommands.Add("ps_give", "Add a Prismatic Sorter to your inventory. Usage: ps_give [count]", this.Give);
         this.Helper.ConsoleCommands.Add("ps_info", "Show where you are and which sorting chests are tracked.", this.Info);
-        this.Helper.ConsoleCommands.Add("ps_step", "Move one item in every sorting chest in this room, ignoring the timer.", this.Step);
+        this.Helper.ConsoleCommands.Add("ps_step", "Move one item in every sorting chest in this location, ignoring the timer.", this.Step);
         this.Helper.ConsoleCommands.Add("ps_dump_texture", "Save the generated spritesheet as a PNG. Usage: ps_dump_texture [scale]", this.DumpTexture);
         this.Helper.ConsoleCommands.Add("ps_convert_all", "Turn every sorting chest back into a plain wooden chest.", this.ConvertAll);
     }
@@ -63,7 +63,7 @@ internal class DebugCommands
 
         GameLocation location = Game1.currentLocation;
         this.Monitor.Log($"Location: {location.NameOrUniqueName} ({location.GetType().FullName})", LogLevel.Info);
-        this.Monitor.Log($"  IsOutdoors={location.IsOutdoors}, IsGreenhouse={location.IsGreenhouse}, ParentBuilding={location.ParentBuilding?.buildingType.Value ?? "none"}", LogLevel.Info);
+        this.Monitor.Log($"  IsOutdoors={location.IsOutdoors}, IsFarmGround={LocationRules.IsFarmGround(location)}, IsGreenhouse={location.IsGreenhouse}, ParentBuilding={location.ParentBuilding?.buildingType.Value ?? "none"}", LogLevel.Info);
         this.Monitor.Log($"  Placement allowed here: {LocationRules.IsAllowedLocation(location, this.Config)}", LogLevel.Info);
         this.Monitor.Log($"Tracked sorting chests: {this.Registry.Count}", LogLevel.Info);
 
@@ -83,8 +83,17 @@ internal class DebugCommands
             this.Monitor.Log($"  {state.Tile}: mode={state.Mode}, working={state.Working}, workingFlagInModData={state.Chest.modData.ContainsKey(ModIds.WorkingFlag)}, items={filled}, rejected={state.Rejected.Count}, cooldown={state.CooldownTicks}", LogLevel.Info);
         }
 
-        TargetIndex index = TargetIndex.Build(location, this.Config);
-        this.Monitor.Log($"Target chests in this room: {index.Entries.Count}", LogLevel.Info);
+        TargetIndex index = TargetIndex.Build(location, this.Config, Game1.player.Tile);
+        this.Monitor.Log($"Target chests within range of you: {index.Entries.Count}", LogLevel.Info);
+
+        foreach (KeyValuePair<Vector2, StardewValley.Object> pair in location.Objects.Pairs)
+        {
+            if (pair.Value is not Chest chest || SorterRegistry.IsSorter(chest))
+                continue;
+
+            string excluded = ChestExclusions.IsExcluded(chest, this.Config) ? " -- ignored by every sorter" : "";
+            this.Monitor.Log($"  {pair.Key}: colour={ChestExclusions.GetColorIndex(chest)}, name=\"{ChestExclusions.GetName(chest)}\"{excluded}", LogLevel.Info);
+        }
     }
 
     private void Step(string command, string[] args)

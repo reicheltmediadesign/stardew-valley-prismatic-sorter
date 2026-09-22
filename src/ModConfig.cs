@@ -24,6 +24,18 @@ internal class ModConfig
     /// <summary>Whether the chest may be placed in any indoor location instead of farm buildings only.</summary>
     public bool AllowInAnyIndoorLocation { get; set; }
 
+    /// <summary>Whether the chest may be placed outdoors on the farm, where it sorts into the chests standing there.</summary>
+    public bool AllowOnFarm { get; set; } = true;
+
+    /// <summary>How far a target chest may be from the sorter, in tiles. Zero means the whole room or farm.</summary>
+    public int MaxTargetDistance { get; set; }
+
+    /// <summary>Chests whose name contains this text are left alone. Empty to switch the rule off.</summary>
+    public string IgnoreChestsNamed { get; set; } = "NO_PS";
+
+    /// <summary>Chests with this colour from the vanilla picker are left alone. Zero (uncoloured) switches the rule off.</summary>
+    public int IgnoreChestsWithColor { get; set; }
+
     /// <summary>Whether the chest pulses like a working machine while it sorts.</summary>
     public bool PulseWhileWorking { get; set; } = true;
 
@@ -88,6 +100,9 @@ internal class ModConfig
         this.ItemFlightSeconds = Math.Clamp(this.ItemFlightSeconds, 0.1f, 5f);
         this.GlowRadius = Math.Clamp(this.GlowRadius, 0.1f, 5f);
         this.ChestGlowRadius = Math.Clamp(this.ChestGlowRadius, 0.1f, 5f);
+        this.MaxTargetDistance = Math.Clamp(this.MaxTargetDistance, 0, 200);
+        this.IgnoreChestsNamed = this.IgnoreChestsNamed?.Trim() ?? string.Empty;
+        this.IgnoreChestsWithColor = Math.Clamp(this.IgnoreChestsWithColor, 0, ChestExclusions.ColorCount - 1);
         this.RetrySeconds = Math.Clamp(this.RetrySeconds, 1, 600);
         this.TargetRefreshSeconds = Math.Clamp(this.TargetRefreshSeconds, 1, 60);
         this.DefaultModeForNewChests = this.GetDefaultMode().ToKey();

@@ -35,7 +35,7 @@ public class ModEntry : Mod
         Config = helper.ReadConfig<ModConfig>();
         Config.Clamp();
 
-        this.Assets = new AssetManager(helper);
+        this.Assets = new AssetManager(helper, Config);
         this.Sorters = new SorterRegistry(Config);
         Registry = this.Sorters;
         this.Effects = new Effects(Config, helper.Reflection);
