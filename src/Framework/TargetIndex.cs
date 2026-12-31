@@ -28,26 +28,41 @@ internal class TargetEntry
     public int FreeSlots { get; set; }
 }
 
-/// <summary>The chests in one room a sorter may move items into. Rebuilt every few seconds.</summary>
+/// <summary>The chests one sorter may move items into: everything in the same room, or on the same farm. Rebuilt every few seconds.</summary>
 internal class TargetIndex
 {
     public List<TargetEntry> Entries { get; } = new();
 
-    public static TargetIndex Build(GameLocation location, ModConfig config)
+    /// <summary>Collect the chests a sorter can reach.</summary>
+    /// <param name="location">The room or outdoor area the sorter stands in.</param>
+    /// <param name="config">The mod settings.</param>
+    /// <param name="sorterTile">The tile of the sorting chest, for the range limit.</param>
+    public static TargetIndex Build(GameLocation location, ModConfig config, Vector2 sorterTile)
     {
         TargetIndex index = new();
+        int range = config.MaxTargetDistance;
 
         foreach (KeyValuePair<Vector2, StardewValley.Object> pair in location.Objects.Pairs)
         {
-            if (pair.Value is not Chest chest || !IsUsableTarget(chest, config))
+            if (pair.Value is not Chest chest || !IsUsableTarget(chest, config) || !IsInRange(pair.Key, sorterTile, range))
                 continue;
             index.Entries.Add(Describe(chest, pair.Key));
         }
 
-        if (config.IncludeFridge && location is FarmHouse house && house.upgradeLevel > 0 && house.fridge.Value is Chest fridge)
-            index.Entries.Add(Describe(fridge, Utility.PointToVector2(house.fridgePosition)));
+        if (config.IncludeFridge && location is FarmHouse house && house.upgradeLevel > 0 && house.fridge.Value is Chest fridge && !ChestExclusions.IsExcluded(fridge, config))
+        {
+            Vector2 fridgeTile = Utility.PointToVector2(house.fridgePosition);
+            if (IsInRange(fridgeTile, sorterTile, range))
+                index.Entries.Add(Describe(fridge, fridgeTile));
+        }
 
         return index;
+    }
+
+    /// <summary>Whether a chest is close enough to the sorter. A range of zero means the whole location.</summary>
+    private static bool IsInRange(Vector2 tile, Vector2 sorterTile, int range)
+    {
+        return range <= 0 || Vector2.DistanceSquared(tile, sorterTile) <= (float)range * range;
     }
 
     private static bool IsUsableTarget(Chest chest, ModConfig config)
@@ -57,6 +72,9 @@ internal class TargetIndex
 
         // never feed another sorter, or two of them would pass items back and forth forever
         if (chest.modData.ContainsKey(ModIds.SorterFlag) || chest.QualifiedItemId == ModIds.QualifiedItemId)
+            return false;
+
+        if (ChestExclusions.IsExcluded(chest, config))
             return false;
 
         switch (chest.SpecialChestType)

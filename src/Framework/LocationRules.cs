@@ -8,8 +8,12 @@ internal static class LocationRules
 {
     public static bool IsAllowedLocation(GameLocation? location, ModConfig config)
     {
-        if (location is null || location.IsOutdoors)
+        if (location is null)
             return false;
+
+        // outdoors the chest is tied to farmland, otherwise it would end up sorting the whole valley
+        if (location.IsOutdoors)
+            return config.AllowOnFarm && IsFarmGround(location);
 
         if (config.AllowInAnyIndoorLocation)
             return true;
@@ -23,5 +27,12 @@ internal static class LocationRules
 
         // covers sheds, barns, coops, cabins and modded farm buildings
         return location.ParentBuilding is not null;
+    }
+
+    /// <summary>Whether an outdoor location is farmland the player works on.</summary>
+    public static bool IsFarmGround(GameLocation location)
+    {
+        // IsFarm also covers modded farm maps; IslandWest is the island farm and does not set it
+        return location is Farm or IslandWest || location.IsFarm;
     }
 }

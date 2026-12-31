@@ -1,6 +1,6 @@
 {
   "item.name": "Prismatische Sortierkiste",
-  "item.description": "Eine Kiste, die ihren Inhalt langsam in die anderen Kisten im selben Raum einsortiert. Kann nur in Farmgebäuden aufgestellt werden.",
+  "item.description": "Eine Kiste, die ihren Inhalt langsam in die umliegenden Kisten einsortiert. Kann in Farmgebäuden und draußen auf der Farm aufgestellt werden.",
 
   "mode.exact": "Nur exakt gleiche Items",
   "mode.category": "Items und Kategorien",
@@ -23,6 +23,14 @@
   "config.includeMiniBin.desc": "Was dort hineinkommt, wird über Nacht verkauft.",
   "config.anyIndoor": "In allen Innenräumen erlaubt",
   "config.anyIndoor.desc": "Sonst nur in Farmgebäuden, Farmhaus, Keller und Gewächshaus.",
+  "config.allowOnFarm": "Draußen auf der Farm erlaubt",
+  "config.allowOnFarm.desc": "Die Kiste darf auch im Freien auf der Farm stehen und sortiert dort in die aufgestellten Kisten.",
+  "config.maxDistance": "Reichweite (Kacheln)",
+  "config.maxDistance.desc": "Wie weit eine Zielkiste entfernt sein darf. 0 bedeutet der ganze Raum bzw. die ganze Farm.",
+  "config.ignoreColor": "Kisten in dieser Farbe auslassen",
+  "config.ignoreColor.desc": "Eine Kiste in dieser Farbe bekommt nie Items, damit ein Koop-Mitspieler ohne den Mod etwas sicher ablegen kann. Die Zahl ist der Platz im Vanilla-Farbwähler; 0 ist die schlichte Holzkiste und schaltet die Regel ab. ps_info listet die Nummer jeder Kiste in deiner Nähe.",
+  "config.ignoreNamed": "Kisten mit diesem Namen auslassen",
+  "config.ignoreNamed.desc": "Eine Kiste, deren Name diesen Text enthält, bekommt nie Items. Zum Benennen braucht es einen Mod wie Chests Anywhere. Leer lassen schaltet die Regel ab.",
   "config.pulse": "Pulsieren während der Arbeit",
   "config.openLid": "Deckel während der Arbeit offen halten",
   "config.sound": "Ton pro Item",

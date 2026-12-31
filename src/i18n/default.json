@@ -1,6 +1,6 @@
 {
   "item.name": "Prismatic Sorter",
-  "item.description": "A chest that slowly sorts its contents into the other chests in the same room. Can only be placed inside farm buildings.",
+  "item.description": "A chest that slowly sorts its contents into the other chests around it. Can be placed inside farm buildings and out on the farm.",
 
   "mode.exact": "Exact items only",
   "mode.category": "Items and categories",
@@ -23,6 +23,14 @@
   "config.includeMiniBin.desc": "Anything put in there is sold overnight.",
   "config.anyIndoor": "Allow in any indoor location",
   "config.anyIndoor.desc": "Otherwise the chest can only be placed inside farm buildings, the farmhouse, the cellar and the greenhouse.",
+  "config.allowOnFarm": "Allow outdoors on the farm",
+  "config.allowOnFarm.desc": "The chest may also stand outside on the farm, where it sorts into the chests placed there.",
+  "config.maxDistance": "Range (tiles)",
+  "config.maxDistance.desc": "How far away a target chest may be. 0 means the whole room or the whole farm.",
+  "config.ignoreColor": "Leave this chest colour alone",
+  "config.ignoreColor.desc": "A chest painted in this colour never receives items, so a co-op partner without the mod has somewhere safe to put things. The number is the slot in the vanilla colour picker; 0 is the plain wooden chest and switches the rule off. ps_info lists the number of every chest around you.",
+  "config.ignoreNamed": "Leave chests named like this alone",
+  "config.ignoreNamed.desc": "A chest whose name contains this text never receives items. Naming a chest needs a mod such as Chests Anywhere. Leave empty to switch the rule off.",
   "config.pulse": "Pulse while working",
   "config.openLid": "Keep the lid open while working",
   "config.sound": "Play a sound per item",

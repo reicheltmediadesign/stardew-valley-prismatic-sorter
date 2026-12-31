@@ -93,7 +93,7 @@ internal class SortingEngine
     {
         if (state.Index is null || tick - state.IndexTick > (uint)(this.Config.TargetRefreshSeconds * 60))
         {
-            state.Index = TargetIndex.Build(state.Location, this.Config);
+            state.Index = TargetIndex.Build(state.Location, this.Config, state.Tile);
             state.IndexTick = tick;
         }
 

@@ -46,6 +46,14 @@ internal static class I18n
     public static string Config_IncludeMiniBinDesc() => Get("config.includeMiniBin.desc");
     public static string Config_AnyIndoor() => Get("config.anyIndoor");
     public static string Config_AnyIndoorDesc() => Get("config.anyIndoor.desc");
+    public static string Config_AllowOnFarm() => Get("config.allowOnFarm");
+    public static string Config_AllowOnFarmDesc() => Get("config.allowOnFarm.desc");
+    public static string Config_MaxDistance() => Get("config.maxDistance");
+    public static string Config_MaxDistanceDesc() => Get("config.maxDistance.desc");
+    public static string Config_IgnoreColor() => Get("config.ignoreColor");
+    public static string Config_IgnoreColorDesc() => Get("config.ignoreColor.desc");
+    public static string Config_IgnoreNamed() => Get("config.ignoreNamed");
+    public static string Config_IgnoreNamedDesc() => Get("config.ignoreNamed.desc");
     public static string Config_Pulse() => Get("config.pulse");
     public static string Config_OpenLid() => Get("config.openLid");
     public static string Config_Sound() => Get("config.sound");

@@ -1,16 +1,25 @@
 # Prismatic Sorter
 
+![A prismatic chest sorting items into every direction](assets/banner.png)
+
 A Stardew Valley mod (SMAPI) that adds a craftable chest coloured like a prismatic shard.
-Put items in, and the chest slowly sorts them into the other chests in the same room --
-about 1.5 items per second, pulsing like a working machine while it does.
+Put items in, and the chest slowly sorts them into the other chests around it -- the ones in the same
+room, or the ones standing out on the farm -- about 1.5 items per second, pulsing like a working
+machine while it does.
 
 ## Features
 
-- **Placed in farm buildings only** -- farmhouse, cellar, greenhouse, sheds, barns, coops, cabins.
+- **Placed in farm buildings** -- farmhouse, cellar, greenhouse, sheds, barns, coops, cabins --
+  **or outdoors on the farm**, where it sorts into the chests standing there. Ginger Island's farm counts too.
+- **Range**: by default the whole room or the whole farm. A tile range can be set in the config if a
+  sorter should only serve the chests around it.
 - **Two matching modes, switchable per chest** via a button in the chest menu:
   - *Exact items only* (default): an item only moves into a chest that already holds that exact item.
   - *Items and categories*: it may also go into a chest holding other items of the same category.
 - **Anything that fits nowhere stays put**, so nothing gets lost.
+- **A chest the sorters never touch**, for co-op partners who do not have the mod: paint a chest in
+  the colour set in the config, or give it a name containing `NO_PS`. Nothing is ever moved into it,
+  so items dropped there stay where they are. `ps_info` lists the colour number of every chest around you.
 - **Visible work**: the chest pulses, its lid stays open, and each item flies over to its chest.
 - Configurable through [Generic Mod Config Menu](https://www.nexusmods.com/stardewvalley/mods/5098) (optional).
 
@@ -66,7 +75,7 @@ cannot be built on CI -- ModBuildConfig needs the game assemblies -- so attach
 |---|---|
 | `ps_give [count]` | Put a Prismatic Sorter in your inventory. |
 | `ps_info` | Show the current location, whether placement is allowed, and the tracked chests. |
-| `ps_step` | Move one item in every sorting chest in this room, ignoring the timer. |
+| `ps_step` | Move one item in every sorting chest in this location, ignoring the timer. |
 | `ps_dump_texture [scale]` | Save the generated spritesheet as a PNG for inspection. |
 | `ps_convert_all` | Turn every sorting chest back into a plain wooden chest, e.g. before uninstalling. |
 

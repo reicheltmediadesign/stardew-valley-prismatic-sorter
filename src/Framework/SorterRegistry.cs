@@ -105,7 +105,7 @@ internal class SorterRegistry
             this.ByLocation.Remove(location);
     }
 
-    /// <summary>Force the target chest list to be rebuilt, either everywhere or in one room.</summary>
+    /// <summary>Force the target chest list to be rebuilt, either everywhere or in one location.</summary>
     public void InvalidateIndexes(GameLocation? location = null)
     {
         foreach (KeyValuePair<GameLocation, List<SorterState>> pair in this.ByLocation)

@@ -1,8 +1,8 @@
 {
   "Name": "Prismatic Sorter",
   "Author": "Philipp Reichelt",
-  "Version": "1.0.0",
-  "Description": "A chest coloured like a prismatic shard that slowly sorts its contents into the other chests in the same room.",
+  "Version": "1.1.0",
+  "Description": "A chest coloured like a prismatic shard that slowly sorts its contents into the other chests in the same room or on the same farm.",
   "UniqueID": "PhilippReichelt.PrismaticSorter",
   "EntryDll": "PrismaticSorter.dll",
   "MinimumApiVersion": "4.0.0",
